@@ -14,5 +14,5 @@ Diapositivas del taller «Tu vault y tu agente» (memoria externa para 1º DAW).
 pnpm install
 pnpm dev      # http://localhost:4321
 pnpm build
-pnpm astro-slides export --format=pdf --output taller-vault-1daw.pdf --dark
+pnpm astro-slides export --format=pdf --output taller-vault-1daw.pdf
 ```
