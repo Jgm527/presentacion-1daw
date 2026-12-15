@@ -1,0 +1,21 @@
+{
+  "name": "taller-vault-1daw",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "astro-slides dev",
+    "build": "astro build"
+  },
+  "dependencies": {
+    "@astro-slides/cli": "^0.6.0",
+    "@astro-slides/client": "^0.6.0",
+    "@astro-slides/core": "^0.6.0",
+    "@astrojs/react": "^7.1.10",
+    "@fontsource-variable/anybody": "^5.3.1",
+    "@fontsource-variable/inter": "^5.3.2",
+    "@fontsource-variable/jetbrains-mono": "^5.3.1",
+    "astro": "5.0.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  }
+}
