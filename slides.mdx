@@ -62,6 +62,8 @@ Inteligencia Artifical · Agentes · Contexto
 
 # Una red neuronal
 
+Aprendió de ejemplos y responde lo **más probable**.
+
 <div class="figure">
   <img src="/images/simple_neural_network.png" alt="Red neuronal simple: neuronas conectadas por capas" />
 </div>
@@ -119,7 +121,7 @@ class: g-warm
   <span class="loop-step">mira</span>
   <span class="loop-arrow">→</span>
   <span class="loop-step">repite</span>
-  <span class="loop-return">↺ vuelve al principio</span>
+  <span class="loop-return">⟳ vuelve al principio</span>
 </div>
  
 <div class="chip-group">
@@ -154,24 +156,28 @@ class: g-warm
  
 ---
  
+<div class="eyebrow">La diferencia</div>
+
 # El chat opina. El agente hace.
- 
-<div class="cards">
+
+<div class="cards cards--compare">
   <div class="card">
     <h3>Chat web</h3>
-    <ul>
-      <li>te <strong>aconseja</strong></li>
-      <li>no ve tus archivos</li>
-    </ul>
+    <div class="row"><span class="tag">qué hace</span> te aconseja</div>
+    <div class="row"><span class="tag">qué ve</span> solo lo que le pegas</div>
+    <div class="row"><span class="tag">dónde</span> en la conversación</div>
+    <div class="row"><span class="tag">quién decide</span> tú, copiando y pegando</div>
   </div>
   <div class="card card--accent">
     <h3>Agente</h3>
-    <ul>
-      <li>lo <strong>hace</strong> en tu carpeta</li>
-      <li>lee antes de responder</li>
-    </ul>
+    <div class="row"><span class="tag">qué hace</span> lo ejecuta</div>
+    <div class="row"><span class="tag">qué ve</span> tus archivos y tu carpeta</div>
+    <div class="row"><span class="tag">dónde</span> en tu máquina</div>
+    <div class="row"><span class="tag">quién decide</span> él: bucle y herramientas</div>
   </div>
 </div>
+
+<div class="compare-note">El modelo es el mismo. Lo que cambia es lo que puede tocar.</div>
  
 <!-- Preguntar a la sala: "¿cuántas veces habéis copiado y pegado el mismo contexto a ChatGPT?" -->
  

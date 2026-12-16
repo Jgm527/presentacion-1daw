@@ -418,6 +418,40 @@
 .card--accent h3 { color: var(--slide-accent); }
 .card ul { margin-bottom: 0; }
 
+/* Comparativa chat vs agente */
+.cards--compare .card {
+  padding: var(--slide-space-3) var(--slide-space-4);
+}
+.row {
+  display: flex;
+  gap: var(--slide-space-2);
+  align-items: baseline;
+  padding: 0.4em 0;
+  border-bottom: 1px solid var(--slide-border);
+  font-size: calc(var(--slide-text-md) * 0.92);
+}
+.row:last-child {
+  border-bottom: none;
+}
+.tag {
+  font-family: var(--slide-font-mono);
+  font-size: 15px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--slide-muted);
+  min-width: 10ch;
+}
+.card--accent .tag {
+  color: #387dce;
+}
+.compare-note {
+  margin-top: var(--slide-space-3);
+  text-align: center;
+  font-family: var(--slide-font-mono);
+  font-size: var(--slide-text-sm);
+  color: var(--slide-muted);
+}
+
 /* Medidor de contexto: barra de color con extremos redondeados */
 .meter {
   display: flex;
