@@ -601,14 +601,6 @@
   justify-content: center;
   text-align: center;
 }
-.benefit--quote .quote-mark {
-  position: absolute;
-  top: 0;
-  left: 36px;
-  font-size: 180px;
-  line-height: 1;
-  color: rgb(56 125 206 / 0.14);
-}
 .benefit--quote p {
   margin: 0;
   max-width: 22ch;
@@ -833,14 +825,14 @@
 /* Carpeta: icono + árbol */
 .folder-layout {
   display: grid;
-  grid-template-columns: 0.9fr 1.3fr;
-  gap: var(--slide-space-3);
-  margin-top: var(--slide-space-4);
+  grid-template-columns: auto 1fr;
+  align-items: start;
+  gap: var(--slide-space-4);
+  margin-top: var(--slide-space-3);
 }
 .folder-side {
   display: flex;
   align-items: center;
-  justify-content: center;
   gap: var(--slide-space-3);
 }
 .folder-side .feature-icon {
@@ -849,20 +841,23 @@
   margin: 0;
 }
 .folder-side .feature-icon .icon { width: 52px; height: 52px; }
-.folder-caption {
+.folder-side .folder-caption {
   margin: 0;
   font-size: var(--slide-text-lg);
   font-weight: 600;
   line-height: 1.2;
 }
 .folder-card {
+  justify-self: center;
   align-items: center;
-  justify-content: flex-start;
-  padding: var(--slide-space-4) var(--slide-space-6);
+  justify-content: center;
+  box-sizing: border-box;
+  min-width: 500px;
+  padding: var(--slide-space-4);
 }
 .tree {
   font-family: var(--slide-font-mono);
-  font-size: 28px;
+  font-size: 34px;
   line-height: 1.8;
   white-space: pre;
 }
