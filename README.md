@@ -16,3 +16,7 @@ pnpm dev      # http://localhost:4321
 pnpm build
 pnpm astro-slides export --format=pdf --output taller-vault-1daw.pdf
 ```
+
+## QA de las slides
+
+Con el dev server arriba, `node scripts/audit.mjs` recorre las 32 slides y saca una tabla con layout, clases, tamaño del titular, densidad de texto, desbordes, cristal y degradado por slide.
