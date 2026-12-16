@@ -1,102 +1,120 @@
 ---
-title: "Tu vault y tu agente"
+title: "Dale memoria a tu IA"
 theme: apple
 colorSchema: light
 ---
-
+ 
 <div class="eyebrow">Taller · 1º DAW · IES de Teis</div>
-
-# Tu vault y tu agente
-
-## Memoria externa para 1º DAW
-
+ 
+# Dale memoria a tu IA
+ 
+## Monta tu propio vault con un agente
+ 
 <div class="pill">18 de diciembre de 2026</div>
-
+ 
 <!-- Presentarse los dos: quién hace qué. Si te bloqueas: "somos Javier y X, y hoy venimos a que os llevéis una herramienta, no unos apuntes". -->
-
+ 
 ---
 layout: center
 ---
-
+ 
 # ¿Quién usa IA?
-
-<!-- Manos arriba: preguntar a la sala. Solo el título, sin relleno. -->
-
+ 
+<!-- Manos arriba. Solo el título, sin relleno. -->
+ 
 ---
 layout: center
 ---
-
-# ¿Quién usa agentes de IA?
-
-<!-- Si nadie levanta la mano en la segunda: "perfecto, entonces esto os interesa todavía más". Si todos: "vale, entonces vamos a ver lo que de verdad hace un agente". -->
-
+ 
+# ¿Y agentes?
+ 
+<!-- Si nadie levanta la mano: "perfecto, entonces esto os interesa todavía más". Si todos: "vale, entonces vamos a ver lo que de verdad hace un agente". -->
+ 
 ---
 layout: section
 class: g-dreamy
 ---
-
+ 
 <div class="section-no">01</div>
+ 
+# Antes de montar nada
 
-# De qué estamos hablando
-
-IA → agente → contexto
-
+Inteligencia Artifical · Agentes · Contexto
+ 
 <!-- El taller va en tres actos: primero entiendo, luego lo monto, luego pregunto. Decirlo y seguir. -->
-
+ 
 ---
-
+ 
 <div class="eyebrow">Concepto · 01</div>
+ 
+# ¿Qué es la Inteligencia Artificial?
 
-# ¿Qué es la IA? Una función
-
-<div class="fn-diagram">
-  <span class="fn-term">x</span>
-  <span class="fn-arrow">→</span>
-  <span class="fn-box">f</span>
-  <span class="fn-arrow">→</span>
-  <span class="fn-term">y</span>
+<div class="figure figure--sm">
+  <img src="/images/function_example.png" alt="Una función: entra x, sale y" />
 </div>
 
-- misma entrada → misma salida, siempre
-- es una caja negra: no hace falta saber qué hay dentro para usarla
-
-<!-- Ancla: "como una calculadora: le das lo mismo y te devuelve lo mismo". -->
-
+Entra algo. Sale algo.
+ 
+<!-- Ancla: "como una calculadora: no hace falta saber qué hay dentro para usarla". Es una caja negra. -->
+ 
 ---
-
+ 
 <div class="eyebrow">Concepto · 02</div>
 
 # Una red neuronal
 
-<div class="fn-diagram">
-  <span class="fn-term">x</span>
-  <span class="fn-arrow">→</span>
-  <span class="fn-box fn-box--dashed">?</span>
-  <span class="fn-arrow">→</span>
-  <span class="fn-outs"><span>z</span><span>y</span><span>q</span></span>
+<div class="figure">
+  <img src="/images/simple_neural_network.png" alt="Red neuronal simple: neuronas conectadas por capas" />
 </div>
 
-- no es un dado: **aprendió de ejemplos**
-- devuelve lo **más probable**, no lo único posible
-- las matemáticas, fuera: quien las quiera tiene un vídeo enlazado en la presentación
+- **aprendió** de ejemplos
+- responde lo **más probable**
 
-<!-- Si te bloqueas: "pensad en alguien que ha visto mil perros y mil gatos; no sabe qué es un perro, pero acierta muchísimo". -->
-
----
-layout: section
-class: g-warm
----
-
-<div class="section-no">02</div>
-
-# ¿Qué es un agente?
+<!-- Si te bloqueas: "no es un dado: ha visto muchísimos ejemplos y por eso acierta". -->
 
 ---
 
 <div class="eyebrow">Concepto · 03</div>
 
-# Un agente es un bucle
+# Ajusta sus parámetros
 
+<div class="figure figure--tall">
+  <img src="/images/neural_network_gradient.png" alt="Ajuste de parámetros mediante descenso del gradiente" />
+</div>
+
+Cada error corrige sus números.
+
+<!-- Ancla: "no memoriza: ajusta sus números cada vez que se equivoca". -->
+
+---
+
+<div class="eyebrow">Concepto · 04</div>
+
+# Muchas matemáticas
+
+<div class="figure figure--wide">
+  <img src="/images/neural_netwokr_math.png" alt="Las matemáticas que hay dentro de una red neuronal" />
+</div>
+
+Es una función: metes parámetros, razona y sale el output que, según su entrenamiento, cree **más probable**. Las matemáticas serias se las dejamos a la universidad.
+
+<!-- Las matemáticas, fuera del taller: quien las quiera tiene un vídeo enlazado en la presentación. -->
+ 
+---
+layout: section
+class: g-warm
+---
+ 
+<div class="section-no">02</div>
+ 
+# Del chat al agente
+ 
+---
+ 
+<div class="eyebrow">Concepto · 05</div>
+
+# Un agente es un bucle
+ 
 <div class="loop">
   <span class="loop-step loop-step--accent">piensa</span>
   <span class="loop-arrow">→</span>
@@ -107,24 +125,22 @@ class: g-warm
   <span class="loop-step">repite</span>
   <span class="loop-return">↺ vuelve al principio</span>
 </div>
-
-- la misma IA, pero dentro de un bucle
-- con **herramientas**: leer, escribir, ejecutar
-- con **permisos**: tanto puede hacer como le dejes
-
+ 
+- **herramientas**: leer, escribir, ejecutar
+- **permisos**: hasta donde tú le dejes
+ 
 <!-- Ancla: "no es más listo el modelo: es que hace más cosas y ve lo que pasa después". -->
-
+ 
 ---
-
-# Chat web vs agente
-
+ 
+# El chat opina. El agente hace.
+ 
 <div class="cards">
   <div class="card">
     <h3>Chat web</h3>
     <ul>
       <li>te <strong>aconseja</strong></li>
       <li>no ve tus archivos</li>
-      <li>copias y pegas</li>
     </ul>
   </div>
   <div class="card card--accent">
@@ -132,78 +148,64 @@ class: g-warm
     <ul>
       <li>lo <strong>hace</strong> en tu carpeta</li>
       <li>lee antes de responder</li>
-      <li>crea, edita, descarga</li>
     </ul>
   </div>
 </div>
-
-<!-- Preguntar a la sala: "¿cuántas veces habéis copiado el mismo contexto a ChatGPT?" -->
-
+ 
+<!-- Preguntar a la sala: "¿cuántas veces habéis copiado y pegado el mismo contexto a ChatGPT?" -->
+ 
 ---
-
+ 
 <div class="eyebrow">Demo</div>
-
-# Pídele un archivo
-
+ 
+# Mira el disco, no la respuesta
+ 
 <div class="glass">
   <p>"créame una carpeta <code>notas/</code> con un archivo <code>hola.md</code>"</p>
 </div>
-
-- mirad el **disco**, no solo la respuesta
-
+ 
 <!-- Si la demo falla: no depurar en directo. "Lo vemos al final del taller" y seguir. -->
-
+ 
 ---
+ 
+<div class="eyebrow">Concepto · 06</div>
 
-<div class="eyebrow">Concepto · 04</div>
-
-# El contexto: tu mesa de trabajo
-
+# El contexto es una mesa pequeña
+ 
 <div class="meter">
   <span class="full"></span><span class="full"></span><span class="full"></span><span class="full"></span><span class="full"></span><span class="over"></span>
 </div>
-
-- todo lo que pegas ocupa mesa
-- cuando se llena: se cae algo viejo o empeora la respuesta
-- **tokens** = lo que cabe en la mesa
-
-<!-- Ancla: "la mesa no crece; lo que haces es quitarle cosas de encima". -->
-
+ 
+- todo lo que pegas **ocupa sitio**
+- si se llena, **algo se cae**
+ 
+<!-- Los tokens son lo que cabe en la mesa. Ancla: "la mesa no crece; lo que haces es quitarle cosas de encima". -->
+ 
 ---
 layout: statement
 ---
-
-# Lo importante se escribe fuera.
-
-Y ahí entra el vault.
-
-<!-- Transición: del límite del contexto al sitio donde se guarda lo que no cabe. -->
-
----
-layout: center
-class: g-deep
----
-
+ 
 # El contexto se agota.
-# El disco no.
-
+ 
+Lo importante se escribe fuera.
+ 
+<!-- Transición: del límite del contexto al sitio donde se guarda lo que no cabe. NO decir aún "el disco no": se guarda para el final. -->
+ 
 ---
 layout: section
 class: g-fresh
 ---
-
+ 
 <div class="section-no">03</div>
-
+ 
 # Memoria externa
-
+ 
 ---
 layout: center
 ---
-
-# ¿Qué es una memoria externa?
-
-4 piezas + reglas en el centro
-
+ 
+# Cuatro piezas y unas reglas
+ 
 <div class="pieces">
   <div class="piece p-agente">agente</div>
   <div class="piece piece--center">reglas</div>
@@ -211,208 +213,204 @@ layout: center
   <div class="piece p-visor">visor</div>
   <div class="piece p-canal">canal</div>
 </div>
-
+ 
+<!-- El agente ya lo conocéis. Faltan tres piezas, y luego lo importante: lo del centro. -->
+ 
 ---
-
+ 
 <div class="eyebrow">Pieza 01</div>
-
+ 
 # Carpeta
-
-archivos y documentos enlazados sobre los que navega la IA
-
-- hace falta un sitio donde guardar todo
-
-<!-- En el taller: fuentes/, notas/, reglas/, diario/ -->
-
+ 
+Donde vive todo.
+ 
+<!-- En el taller: fuentes/, notas/, reglas/, diario/. Archivos enlazados por los que navega la IA. -->
+ 
 ---
-
+ 
 <div class="eyebrow">Pieza 02</div>
-
+ 
 # Canal
-
-el método de comunicación entre tú y la IA
-
-- sin canal no puedes mandarle nada ni recibir respuestas
-
-<!-- En este taller: la terminal. En casa: Discord, por ejemplo. -->
-
+ 
+Cómo habláis tú y la IA.
+ 
+<!-- En este taller: la terminal. En casa: Discord, por ejemplo. Sin canal no puedes mandarle nada ni recibir respuestas. -->
+ 
 ---
-
-<div class="eyebrow">Pieza 03 · el centro</div>
-
-# Reglas
-
-normas de uso del vault y estructura de las notas
-
-- sin estructura, la carpeta es un **cajón del desastre**
-- `AGENTS.md` = cómo se comporta
-- `schema.md` = cómo se escriben las notas
-
-<!-- Ancla: "las reglas convierten una carpeta en memoria". Repetirla. -->
-
----
-
-<div class="eyebrow">Pieza 04</div>
-
+ 
+<div class="eyebrow">Pieza 03</div>
+ 
 # Visor
-
-Obsidian es solo una ventana
-
-- cómoda para mirar y navegar
-- los archivos son la verdad: VS Code o Notepad valen igual
-
+ 
+Obsidian es solo una ventana.
+ 
+- los archivos son la verdad
+- VS Code o el Bloc de notas valen igual
+ 
 ---
-
-# Cada pieza se cambia por otra
-
+ 
+<div class="eyebrow">El centro</div>
+ 
+# Las reglas convierten una carpeta en memoria
+ 
+- `AGENTS.md` → cómo se comporta
+- `schema.md` → cómo se escriben las notas
+ 
+<!-- Sin reglas, la carpeta es un cajón del desastre. Repetir la frase del título. -->
+ 
+---
+ 
+# Cada pieza se puede cambiar
+ 
 <div class="swaps">
   <div><span class="k">AGENTE</span><span class="a">→</span><span>otro agente</span></div>
   <div><span class="k">VISOR</span><span class="a">→</span><span>VS Code, Notepad</span></div>
   <div><span class="k">CANAL</span><span class="a">→</span><span>Discord, terminal</span></div>
   <div><span class="k">CARPETA</span><span class="a">→</span><span>otro vault, otra memoria</span></div>
 </div>
-
-**...y el sistema sigue**
-
+ 
+**...y el sistema sigue.**
+ 
 ---
-
-# Juntas: la bóveda
-
-mini-ejercicio · 2 minutos
-
+ 
+# Dibuja tu bóveda
+ 
+rellena las cajas con tu versión · 2 minutos
+ 
 <div class="pieces pieces--empty">
   <div class="piece p-agente">?</div>
-  <div class="piece piece--center">¿regla?</div>
+  <div class="piece piece--center">¿reglas?</div>
   <div class="piece p-carpeta">?</div>
   <div class="piece p-visor">?</div>
   <div class="piece p-canal">?</div>
 </div>
-
+ 
 <!-- Esa hoja es el borrador de su AGENTS.md. -->
-
+ 
 ---
-
-# ¿Y todo esto para qué?
-
+ 
+# ¿Para qué sirve?
+ 
 <div class="numbered">
-  <div class="num-item"><span class="num">01</span><div>no volver a explicar el mismo contexto</div></div>
-  <div class="num-item"><span class="num">02</span><div>recuperar decisiones pasadas (y su porqué)</div></div>
-  <div class="num-item"><span class="num">03</span><div>documentación viva de lo que haces</div></div>
+  <div class="num-item"><span class="num">01</span><div>no explicar lo mismo dos veces</div></div>
+  <div class="num-item"><span class="num">02</span><div>recuperar decisiones, y su porqué</div></div>
+  <div class="num-item"><span class="num">03</span><div>tu trabajo, documentado</div></div>
 </div>
-
+ 
 ---
-
-# Un caso real
-
+ 
+# Me pasó a mí
+ 
 <div class="timeline">
   <div class="timeline-item">
     <div class="timeline-date">junio</div>
-    <p>escribí un scraper del Moodle del insti</p>
+    <p>escribo un scraper del Moodle del insti</p>
   </div>
   <div class="timeline-item">
     <div class="timeline-date">noviembre</div>
-    <p>no me acordaba ni del nombre del archivo</p>
+    <p>no recuerdo ni el nombre del archivo</p>
   </div>
   <div class="timeline-item timeline-item--accent">
     <div class="timeline-date">2 segundos</div>
-    <p>el agente lo encontró, con detalles que ya había olvidado</p>
+    <p>el agente lo encuentra, con detalles que yo ya había olvidado</p>
   </div>
 </div>
-
+ 
 <!-- Con fechas suena más real que "hace tiempo". -->
-
+ 
 ---
 layout: quote
 class: g-warm
 ---
-
-# A ti se te olvida, a un chat de IA también.
-
-> Lo que está documentado, no.
-
+ 
+# Tú olvidas. La IA también.
+ 
+> Lo escrito, no.
+ 
 ---
 layout: section
 class: g-deep
 ---
-
+ 
 <div class="section-no">04</div>
-
-# Lo montas tú
-
+ 
+# Tu turno
+ 
 ---
 layout: center
 ---
-
-# Práctica 1 · Instalar
-
+ 
+# Práctica 1 · Arranca tu agente
+ 
 <div class="badge">checkpoint</div>
-
-- [ ] el agente arranca
-- [ ] responde algo
+ 
+- [ ] arranca
+- [ ] responde
 - [ ] sabes en qué carpeta estás
-
-¿atascado? mano arriba, no te comas la cabeza.
-
-<!-- El copiloto ronda. No coger el teclado de nadie. -->
-
+ 
+¿Atascado? Mano arriba.
+ 
+<!-- El copiloto ronda. No coger el teclado de nadie. Nadie avanza hasta que el 90 % termina el bloque. -->
+ 
 ---
-
-# Práctica 2 · Tus reglas
-
+ 
+# Práctica 2 · Escribe tus reglas
+ 
 1. abre `AGENTS.md`
 2. **borra** lo que no entiendas
 3. **añade** 1 o 2 reglas tuyas
-4. **prueba**: cambia una regla y repite la misma pregunta
-
+4. **cambia** una y repite la pregunta
+ 
 <!-- Regla de oro: cada línea que dejes, el agente la va a cumplir. -->
-
+ 
 ---
-
-# Práctica 3 · Temario → notas
-
+ 
+# Práctica 3 · Del temario a tus notas
+ 
 1. descomprime el zip en `fuentes/`
-2. pídele al agente que cree notas
-3. máximo **6 notas por tanda**
+2. pídele notas al agente
+3. máximo **6 por tanda**
 4. revisa: minúsculas, guiones, enlaces
-
+ 
 <!-- Si el grafo sale basura: han creado 40 notas. Bajar el ritmo. -->
-
+ 
 ---
-
-# Práctica 4 · Obsidian
-
+ 
+# Práctica 4 · Míralo en Obsidian
+ 
 - abre la carpeta como vault
 - mira el **grafo**
 - abre los **enlaces entrantes** de una nota
 - **busca** algo que ya no recuerdes
-
+ 
 ---
-
-# Cierre · Tu pregunta
-
-cada uno pregunta algo
-
-y la respuesta sale de **sus notas**
-
+ 
+# Pregúntale a tu vault
+ 
+La respuesta tiene que salir de **tus notas**.
+ 
 <!-- El que no tenga nota para responder: eso también enseña. "Tu vault no lo sabe todavía". -->
-
+ 
 ---
 class: g-dreamy
 ---
-
-# Tarea de Navidad (opcional)
-
+ 
+# Hazlo tuyo
+ 
+Tarea de Navidad · opcional
+ 
 - más reglas
 - más canales
-- busca o crea tu propio harness
-- te llevas el vault a casa: zip, USB o repo
-
-No es una entrega: es tu herramienta.
-
+- tu propio harness
+- llévatelo: zip, USB o repo
+ 
+No es una entrega. Es tu herramienta.
+ 
 ---
 layout: end
 class: g-deep
 ---
-
+ 
 # El contexto se agota.
 # El disco no.
+ 

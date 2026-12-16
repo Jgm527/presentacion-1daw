@@ -6,8 +6,14 @@ const page = await browser.newPage({
   colorScheme: "light",
 });
 
+await page.goto("http://localhost:4321/slides/1");
+await page.waitForTimeout(900);
+const total = await page.evaluate(
+  () => Number(document.querySelector(".as-deck")?.dataset.total ?? 0),
+);
+
 console.log("n | layout | clases | h1 | px | textos | desbordes | cristal | degradado");
-for (let n = 1; n <= 32; n++) {
+for (let n = 1; n <= total; n++) {
   await page.goto(`http://localhost:4321/slides/${n}`);
   await page.waitForTimeout(900);
   const info = await page.evaluate(() => {
