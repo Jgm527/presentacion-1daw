@@ -365,7 +365,6 @@
   margin: var(--slide-space-4) 0;
   padding: var(--slide-space-3) var(--slide-space-4);
   border-radius: 999px;
-  font-family: var(--slide-font-mono);
   font-size: var(--slide-text-md);
   background:
     var(--grain),
@@ -434,8 +433,9 @@
   border-bottom: none;
 }
 .tag {
-  font-family: var(--slide-font-mono);
-  font-size: 15px;
+  font-family: var(--slide-font-body);
+  font-size: 16px;
+  font-weight: 600;
   letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--slide-muted);
@@ -447,7 +447,6 @@
 .compare-note {
   margin-top: var(--slide-space-3);
   text-align: center;
-  font-family: var(--slide-font-mono);
   font-size: var(--slide-text-sm);
   color: var(--slide-muted);
 }
@@ -531,7 +530,6 @@
   display: grid;
   gap: var(--slide-space-2);
   margin-top: var(--slide-space-3);
-  font-family: var(--slide-font-mono);
   font-size: var(--slide-text-md);
 }
 .swaps div {
