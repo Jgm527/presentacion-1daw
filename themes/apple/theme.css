@@ -107,6 +107,18 @@
     linear-gradient(160deg, #f9f8fd 0%, #eef0fa 100%);
 }
 
+/* Fondo base cohesivo: toda slide sin degradado propio lleva una atmósfera
+ * mínima de la misma familia (manual §4.7: en contenido, intensidad muy baja). */
+[data-theme="apple"] .as-slide:not([class*="g-"]) {
+  background-color: #f6f6f9;
+  background-image:
+    var(--grain),
+    radial-gradient(120% 90% at 8% -10%, rgb(127 169 255 / 0.18) 0%, transparent 70%),
+    radial-gradient(100% 80% at 100% 0%, rgb(242 169 208 / 0.12) 0%, transparent 70%),
+    radial-gradient(120% 100% at 80% 110%, rgb(169 155 255 / 0.12) 0%, transparent 75%),
+    linear-gradient(165deg, #f8f8fb 0%, #f1f2f7 100%);
+}
+
 .g-warm {
   background-color: #fbf3ef;
   background-image:

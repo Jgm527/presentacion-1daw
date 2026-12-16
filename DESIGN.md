@@ -309,6 +309,7 @@ modo oscuro adaptado · sin desenfoques costosos.
 ## 13. Cómo se aplica en este repo
 
 - **Tema**: `themes/apple/theme.css` define el contrato de tokens `--slide-*` de astro-slides.
+- **Fondo base (decisión del taller, 2026-12-16)**: todas las slides llevan un degradado con grano muy suave de la misma familia para mantener cohesión visual; la intensidad sube solo en portadas, secciones y momentos protagonistas (`g-dreamy`, `g-warm`, `g-fresh`, `g-deep`). El principio del manual se mantiene: el degradado fuerte sigue siendo selectivo.
 - **Clases de fondo**: `g-dreamy`, `g-warm`, `g-deep`, `g-fresh` (degradado + grano).
 - **Materiales**: `glass` (cristal regular), `glass--clear` (cristal claro), `pill` (cápsula).
 - **Estructura**: `bento` con modificadores de tamaño (`b-xl`, `b-wide`, `b-tall`).
