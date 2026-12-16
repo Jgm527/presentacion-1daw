@@ -1,7 +1,11 @@
 /*
  * Tema "apple" — Apple Design Language · Liquid Glass · Grained Gradients.
- * Manual completo en DESIGN.md. Este archivo solo implementa el contrato de
- * tokens --slide-* de astro-slides + las clases visuales usadas en slides.mdx.
+ * Manual completo en DESIGN.md. Este archivo implementa el contrato de tokens
+ * --slide-* de astro-slides + las clases visuales usadas en slides.mdx.
+ *
+ * Composición de referencia: degradado pastel con grano a pantalla completa,
+ * tarjeta de contenido flotante (cristal), píldoras de cristal con brillo
+ * interior y barras de color con extremos redondeados.
  */
 
 @import "@fontsource-variable/inter";
@@ -9,23 +13,23 @@
 
 [data-theme="apple"] {
   /* Color */
-  --slide-bg: #f5f5f7;
+  --slide-bg: #f2f1fa;
   --slide-fg: #1d1d1f;
-  --slide-accent: #6e9fff;
+  --slide-accent: #387dce;
   --slide-accent-fg: #ffffff;
-  --slide-muted: #86868b;
-  --slide-border: rgb(29 29 31 / 0.12);
+  --slide-muted: #6e6e73;
+  --slide-border: rgb(29 29 31 / 0.10);
   --slide-surface: #ffffff;
   --slide-link: #387dce;
-  --slide-code-bg: rgb(255 255 255 / 0.7);
+  --slide-code-bg: rgb(255 255 255 / 0.6);
   --slide-code-fg: #1d1d1f;
   --slide-danger: #d95c5c;
   --slide-info: #387dce;
 
   /* Bloques */
-  --slide-block-bg: rgb(255 255 255 / 0.72);
-  --slide-block-border: rgb(255 255 255 / 0.65);
-  --slide-block-radius: 28px;
+  --slide-block-bg: rgb(255 255 255 / 0.55);
+  --slide-block-border: rgb(255 255 255 / 0.7);
+  --slide-block-radius: 32px;
 
   /* Tipografía */
   --slide-font-body: "Inter Variable", -apple-system, "Segoe UI", system-ui, sans-serif;
@@ -34,7 +38,7 @@
   --slide-font-size-base: 28px;
   --slide-font-size-scale: 1.22;
   --slide-line-height: 1.5;
-  --slide-heading-line-height: 1.06;
+  --slide-heading-line-height: 1.05;
   --slide-heading-weight: 650;
 
   /* Escala */
@@ -66,8 +70,8 @@
   --slide-transition-duration: 600ms;
   --slide-transition-easing: cubic-bezier(0.22, 1, 0.36, 1);
 
-  /* Grano (SVG feTurbulence, 5% de opacidad) */
-  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)' opacity='0.05'/%3E%3C/svg%3E");
+  /* Grano fino (SVG feTurbulence) */
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)' opacity='0.08'/%3E%3C/svg%3E");
 }
 
 /* Tipografía Apple: titulares Inter, tracking cerrado, sin efectos */
@@ -91,78 +95,86 @@
 }
 
 /* --------------------------------------------------------------------------
- * Fondos: degradado con grano
- * Composición del manual §4.4: base + zona de luz + segunda zona de color +
- * transición difusa + grano. Paradas largas para que no haya manchas.
+ * Fondo: aurora pastel + grano en TODAS las slides
  * ------------------------------------------------------------------------ */
 
-.g-dreamy,
-[data-theme="apple"] .layout-cover {
-  background-color: #f4f3fb;
+[data-theme="apple"] .as-slide {
+  background-color: #f2f1fa;
   background-image:
     var(--grain),
-    radial-gradient(120% 95% at 6% -5%, rgb(127 169 255 / 0.5) 0%, rgb(127 169 255 / 0.16) 42%, transparent 72%),
-    radial-gradient(95% 85% at 98% 8%, rgb(242 169 208 / 0.42) 0%, transparent 70%),
-    radial-gradient(115% 95% at 78% 105%, rgb(169 155 255 / 0.38) 0%, transparent 75%),
-    linear-gradient(160deg, #f9f8fd 0%, #eef0fa 100%);
+    radial-gradient(70% 60% at 0% 0%, rgb(245 178 141 / 0.5), transparent 62%),
+    radial-gradient(60% 55% at 55% 0%, rgb(242 169 208 / 0.45), transparent 62%),
+    radial-gradient(70% 60% at 100% 0%, rgb(169 155 255 / 0.5), transparent 65%),
+    radial-gradient(90% 70% at 100% 100%, rgb(127 169 255 / 0.5), transparent 70%),
+    radial-gradient(70% 60% at 30% 100%, rgb(157 217 197 / 0.3), transparent 70%),
+    linear-gradient(160deg, #fbf8f5 0%, #eef1fa 100%);
 }
 
-/* Fondo base cohesivo: toda slide sin degradado propio lleva una atmósfera
- * mínima de la misma familia (manual §4.7: en contenido, intensidad muy baja). */
-[data-theme="apple"] .as-slide:not([class*="g-"]) {
-  background-color: #f6f6f9;
+/* Variantes por acto */
+[data-theme="apple"] .as-slide.g-warm {
   background-image:
     var(--grain),
-    radial-gradient(120% 90% at 8% -10%, rgb(127 169 255 / 0.18) 0%, transparent 70%),
-    radial-gradient(100% 80% at 100% 0%, rgb(242 169 208 / 0.12) 0%, transparent 70%),
-    radial-gradient(120% 100% at 80% 110%, rgb(169 155 255 / 0.12) 0%, transparent 75%),
-    linear-gradient(165deg, #f8f8fb 0%, #f1f2f7 100%);
+    radial-gradient(70% 60% at 0% 0%, rgb(245 178 141 / 0.65), transparent 62%),
+    radial-gradient(60% 55% at 55% 0%, rgb(242 161 184 / 0.5), transparent 62%),
+    radial-gradient(70% 60% at 100% 0%, rgb(215 181 236 / 0.55), transparent 65%),
+    radial-gradient(90% 70% at 100% 100%, rgb(242 169 208 / 0.35), transparent 70%),
+    linear-gradient(160deg, #fdf7f2 0%, #f8eef3 100%);
 }
 
-.g-warm {
-  background-color: #fbf3ef;
+[data-theme="apple"] .as-slide.g-fresh {
   background-image:
     var(--grain),
-    radial-gradient(120% 95% at 8% -5%, rgb(245 178 141 / 0.5) 0%, rgb(245 178 141 / 0.15) 42%, transparent 72%),
-    radial-gradient(95% 85% at 98% 12%, rgb(242 161 184 / 0.38) 0%, transparent 70%),
-    radial-gradient(115% 95% at 75% 105%, rgb(215 181 236 / 0.4) 0%, transparent 75%),
-    linear-gradient(160deg, #fdf8f5 0%, #f7eff4 100%);
-}
-
-.g-fresh {
-  background-color: #f2f8f4;
-  background-image:
-    var(--grain),
-    radial-gradient(120% 95% at 6% -5%, rgb(157 217 197 / 0.5) 0%, rgb(157 217 197 / 0.15) 42%, transparent 72%),
-    radial-gradient(95% 85% at 98% 10%, rgb(212 232 177 / 0.42) 0%, transparent 70%),
-    radial-gradient(115% 95% at 78% 105%, rgb(245 220 163 / 0.38) 0%, transparent 75%),
+    radial-gradient(70% 60% at 0% 0%, rgb(157 217 197 / 0.55), transparent 62%),
+    radial-gradient(60% 55% at 55% 0%, rgb(212 232 177 / 0.45), transparent 62%),
+    radial-gradient(70% 60% at 100% 0%, rgb(127 169 255 / 0.35), transparent 65%),
+    radial-gradient(90% 70% at 100% 100%, rgb(245 220 163 / 0.45), transparent 70%),
     linear-gradient(160deg, #f7fbf8 0%, #eff6ef 100%);
 }
 
-.g-deep {
+[data-theme="apple"] .as-slide.g-deep {
   --slide-fg: #f5f5f7;
   --slide-muted: #a1a1aa;
   --slide-border: rgb(255 255 255 / 0.18);
   --slide-surface: #17171c;
+  --slide-accent: #9db9ff;
   --slide-code-bg: rgb(255 255 255 / 0.08);
   --slide-code-fg: #f5f5f7;
   color: var(--slide-fg);
   background-color: #09090b;
   background-image:
     var(--grain),
-    radial-gradient(110% 90% at 10% 0%, rgb(18 62 114 / 0.85) 0%, rgb(18 62 114 / 0.3) 45%, transparent 75%),
-    radial-gradient(85% 80% at 95% 10%, rgb(56 125 206 / 0.5) 0%, transparent 70%),
-    radial-gradient(110% 90% at 70% 105%, rgb(164 154 255 / 0.4) 0%, transparent 75%),
+    radial-gradient(80% 70% at 10% 0%, rgb(18 62 114 / 0.85), transparent 65%),
+    radial-gradient(60% 60% at 90% 10%, rgb(56 125 206 / 0.5), transparent 62%),
+    radial-gradient(80% 70% at 70% 100%, rgb(164 154 255 / 0.42), transparent 68%),
     linear-gradient(165deg, #0b1220 0%, #09090b 100%);
 }
 
-/* Titulares sobre degradado: tinta oscura del manual (legibilidad primero) */
-[data-theme="apple"] .layout-section h1 {
-  color: var(--slide-fg);
+/* --------------------------------------------------------------------------
+ * Tarjeta de contenido flotante (imagen de referencia: card sobre degradado)
+ * ------------------------------------------------------------------------ */
+
+[data-theme="apple"] .as-slide:not([data-layout="section"]):not([data-layout="cover"]):not([data-layout="end"]) .slide-layout {
+  margin: 44px;
+  width: calc(100% - 88px);
+  height: calc(100% - 88px);
+  padding: 60px 72px;
+  border-radius: 40px;
+  background: linear-gradient(180deg, rgb(255 255 255 / 0.62), rgb(255 255 255 / 0.42));
+  -webkit-backdrop-filter: blur(28px) saturate(170%);
+  backdrop-filter: blur(28px) saturate(170%);
+  border: 1px solid rgb(255 255 255 / 0.7);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.9),
+    inset 0 -1px 0 rgb(255 255 255 / 0.35),
+    0 40px 80px -48px rgb(29 29 31 / 0.4);
 }
 
-.g-deep h2 {
-  color: var(--slide-muted);
+[data-theme="apple"] .as-slide.g-deep .slide-layout {
+  background: linear-gradient(180deg, rgb(255 255 255 / 0.10), rgb(255 255 255 / 0.04));
+  border-color: rgb(255 255 255 / 0.18);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.25),
+    0 40px 80px -48px rgb(0 0 0 / 0.6);
 }
 
 /* --------------------------------------------------------------------------
@@ -170,48 +182,46 @@
  * ------------------------------------------------------------------------ */
 
 .glass {
-  background: rgb(255 255 255 / 0.55);
-  -webkit-backdrop-filter: blur(22px) saturate(160%);
-  backdrop-filter: blur(22px) saturate(160%);
-  border: 1px solid rgb(255 255 255 / 0.65);
+  background: linear-gradient(180deg, rgb(255 255 255 / 0.6), rgb(255 255 255 / 0.35));
+  -webkit-backdrop-filter: blur(22px) saturate(170%);
+  backdrop-filter: blur(22px) saturate(170%);
+  border: 1px solid rgb(255 255 255 / 0.75);
   border-radius: 30px;
   box-shadow:
-    inset 0 1px 0 rgb(255 255 255 / 0.8),
-    0 1px 2px rgb(29 29 31 / 0.04),
-    0 24px 48px -32px rgb(29 29 31 / 0.35);
+    inset 0 1px 1px rgb(255 255 255 / 0.9),
+    inset 0 -1px 2px rgb(255 255 255 / 0.35),
+    0 18px 48px -28px rgb(29 29 31 / 0.3);
   padding: 36px 40px;
 }
 
 .glass--clear {
-  background: rgb(255 255 255 / 0.38);
+  background: linear-gradient(180deg, rgb(255 255 255 / 0.42), rgb(255 255 255 / 0.2));
 }
 
-.g-deep .glass {
-  background: rgb(255 255 255 / 0.08);
-  border-color: rgb(255 255 255 / 0.22);
-  box-shadow:
-    inset 0 1px 0 rgb(255 255 255 / 0.25),
-    0 24px 48px -32px rgb(0 0 0 / 0.6);
-}
-
+/* Píldora de cristal (referencia: controles líquidos) */
 .pill {
   display: inline-flex;
   align-items: center;
   gap: 0.4em;
-  padding: 0.25em 0.9em;
+  padding: 0.3em 1.1em;
   border-radius: 999px;
   font-size: var(--slide-text-sm);
   font-weight: 600;
-  letter-spacing: 0.04em;
-  background: rgb(255 255 255 / 0.6);
-  border: 1px solid rgb(255 255 255 / 0.7);
-  -webkit-backdrop-filter: blur(12px);
-  backdrop-filter: blur(12px);
+  letter-spacing: 0.02em;
+  background: linear-gradient(180deg, rgb(255 255 255 / 0.7), rgb(255 255 255 / 0.35));
+  border: 1px solid rgb(255 255 255 / 0.8);
+  box-shadow:
+    inset 0 1px 1px rgb(255 255 255 / 0.95),
+    inset 0 -1px 2px rgb(255 255 255 / 0.4),
+    0 10px 24px -14px rgb(29 29 31 / 0.3);
+  -webkit-backdrop-filter: blur(18px) saturate(180%);
+  backdrop-filter: blur(18px) saturate(180%);
 }
 
 .g-deep .pill {
-  background: rgb(255 255 255 / 0.1);
-  border-color: rgb(255 255 255 / 0.2);
+  background: linear-gradient(180deg, rgb(255 255 255 / 0.14), rgb(255 255 255 / 0.05));
+  border-color: rgb(255 255 255 / 0.25);
+  box-shadow: inset 0 1px 1px rgb(255 255 255 / 0.3), 0 10px 24px -14px rgb(0 0 0 / 0.5);
 }
 
 .eyebrow {
@@ -234,11 +244,13 @@
 }
 
 .bento > * {
-  border-radius: 26px;
+  border-radius: 28px;
   padding: 30px 32px;
-  background: var(--slide-surface);
-  border: 1px solid var(--slide-border);
-  box-shadow: 0 18px 40px -30px rgb(29 29 31 / 0.25);
+  background: rgb(255 255 255 / 0.7);
+  border: 1px solid rgb(255 255 255 / 0.7);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.9),
+    0 18px 40px -30px rgb(29 29 31 / 0.25);
 }
 
 .bento h3 {
@@ -251,20 +263,19 @@
 .bento .b-tall { grid-row: span 2; }
 
 .bento .b-glass {
-  background: rgb(255 255 255 / 0.55);
-  -webkit-backdrop-filter: blur(22px) saturate(160%);
-  backdrop-filter: blur(22px) saturate(160%);
-  border: 1px solid rgb(255 255 255 / 0.65);
+  background: linear-gradient(180deg, rgb(255 255 255 / 0.55), rgb(255 255 255 / 0.3));
+  -webkit-backdrop-filter: blur(18px) saturate(160%);
+  backdrop-filter: blur(18px) saturate(160%);
 }
 
 .bento .b-grad {
   background-color: #eef1fb;
   background-image:
     var(--grain),
-    radial-gradient(70% 90% at 10% 10%, rgb(127 169 255 / 0.5), transparent 65%),
-    radial-gradient(60% 80% at 90% 20%, rgb(242 169 208 / 0.45), transparent 60%),
-    radial-gradient(80% 90% at 70% 100%, rgb(169 155 255 / 0.4), transparent 65%);
-  border-color: rgb(255 255 255 / 0.6);
+    radial-gradient(80% 100% at 0% 0%, rgb(245 178 141 / 0.45), transparent 65%),
+    radial-gradient(70% 90% at 100% 10%, rgb(169 155 255 / 0.45), transparent 62%),
+    radial-gradient(90% 100% at 60% 100%, rgb(127 169 255 / 0.4), transparent 65%);
+  border-color: rgb(255 255 255 / 0.7);
 }
 
 .g-deep .bento > * {
@@ -273,23 +284,28 @@
   box-shadow: none;
 }
 
-.g-deep .bento .b-grad {
-  background-image:
-    var(--grain),
-    radial-gradient(70% 90% at 10% 10%, rgb(56 125 206 / 0.5), transparent 65%),
-    radial-gradient(60% 80% at 90% 20%, rgb(164 154 255 / 0.4), transparent 60%);
-}
-
 /* --------------------------------------------------------------------------
  * Piezas visuales del deck
  * ------------------------------------------------------------------------ */
 
 /* Numeración de acto */
 .section-no {
-  font-size: var(--slide-text-xl);
-  font-weight: 200;
-  letter-spacing: 0.35em;
-  color: var(--slide-muted);
+  display: inline-block;
+  font-size: var(--slide-text-lg);
+  font-weight: 300;
+  letter-spacing: 0.3em;
+  color: var(--slide-fg);
+  padding: 0.15em 0.7em;
+  border-radius: 999px;
+  background: linear-gradient(180deg, rgb(255 255 255 / 0.65), rgb(255 255 255 / 0.3));
+  border: 1px solid rgb(255 255 255 / 0.8);
+  box-shadow: inset 0 1px 1px rgb(255 255 255 / 0.95);
+}
+
+.g-deep .section-no {
+  color: var(--slide-fg);
+  background: linear-gradient(180deg, rgb(255 255 255 / 0.14), rgb(255 255 255 / 0.05));
+  border-color: rgb(255 255 255 / 0.25);
 }
 
 /* Portada */
@@ -310,23 +326,25 @@
   font-size: var(--slide-text-xl);
   margin: var(--slide-space-4) 0;
   padding: var(--slide-space-4);
-  border-radius: 28px;
-  background: var(--slide-surface);
-  border: 1px solid var(--slide-border);
-  box-shadow: 0 18px 40px -34px rgb(29 29 31 / 0.3);
+  border-radius: 32px;
+  background: rgb(255 255 255 / 0.55);
+  border: 1px solid rgb(255 255 255 / 0.75);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.9);
 }
 .fn-term { color: var(--slide-fg); }
 .fn-box {
-  border: 2px solid var(--slide-accent);
+  border: 1px solid rgb(255 255 255 / 0.9);
   color: var(--slide-accent);
-  padding: 0.2em 0.6em;
-  border-radius: 14px;
-  background: rgb(255 255 255 / 0.5);
+  padding: 0.2em 0.7em;
+  border-radius: 999px;
+  background: linear-gradient(180deg, rgb(255 255 255 / 0.8), rgb(255 255 255 / 0.45));
+  box-shadow: inset 0 1px 1px rgb(255 255 255 / 0.95), 0 8px 20px -14px rgb(29 29 31 / 0.3);
 }
 .fn-box--dashed {
-  border-style: dashed;
+  border: 1px dashed var(--slide-muted);
   color: var(--slide-muted);
-  border-color: var(--slide-muted);
+  background: transparent;
+  box-shadow: none;
 }
 .fn-arrow { color: var(--slide-muted); }
 .fn-outs {
@@ -337,7 +355,7 @@
   line-height: 1.1;
 }
 
-/* Bucle del agente */
+/* Bucle del agente: píldoras de cristal sobre una barra de color */
 .loop {
   display: flex;
   flex-wrap: wrap;
@@ -345,25 +363,31 @@
   justify-content: center;
   gap: var(--slide-space-2);
   margin: var(--slide-space-4) 0;
+  padding: var(--slide-space-3) var(--slide-space-4);
+  border-radius: 999px;
   font-family: var(--slide-font-mono);
-  font-size: var(--slide-text-lg);
+  font-size: var(--slide-text-md);
+  background:
+    var(--grain),
+    linear-gradient(90deg, #6e9fff 0%, #9b8cff 35%, #f0a7c9 65%, #f2b67a 100%);
 }
 .loop-step {
-  border: 1px solid var(--slide-border);
-  background: rgb(255 255 255 / 0.65);
-  padding: 0.25em 0.7em;
-  border-radius: 16px;
-  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.8);
+  padding: 0.25em 0.8em;
+  border-radius: 999px;
+  background: linear-gradient(180deg, rgb(255 255 255 / 0.75), rgb(255 255 255 / 0.4));
+  border: 1px solid rgb(255 255 255 / 0.85);
+  box-shadow: inset 0 1px 1px rgb(255 255 255 / 0.95), 0 8px 20px -14px rgb(29 29 31 / 0.4);
+  color: #1d1d1f;
 }
 .loop-step--accent {
-  border-color: var(--slide-accent);
-  color: var(--slide-accent);
+  color: #1d1d1f;
+  font-weight: 700;
 }
-.loop-arrow { color: var(--slide-muted); }
+.loop-arrow { color: rgb(255 255 255 / 0.85); }
 .loop-return {
   flex-basis: 100%;
   text-align: center;
-  color: var(--slide-muted);
+  color: rgb(255 255 255 / 0.9);
   font-size: var(--slide-text-sm);
   letter-spacing: 0.3em;
 }
@@ -376,25 +400,25 @@
   margin-top: var(--slide-space-3);
 }
 .card {
-  border: 1px solid var(--slide-border);
-  background: var(--slide-surface);
+  border: 1px solid rgb(255 255 255 / 0.75);
+  background: rgb(255 255 255 / 0.65);
   padding: var(--slide-space-3) var(--slide-space-4);
-  border-radius: 26px;
-  box-shadow: 0 18px 40px -30px rgb(29 29 31 / 0.25);
+  border-radius: 30px;
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.9), 0 18px 40px -30px rgb(29 29 31 / 0.25);
 }
 .card h3 { margin-top: 0; }
 .card--accent {
-  background-color: #f0f3fc;
   background-image:
     var(--grain),
-    radial-gradient(80% 100% at 5% 0%, rgb(127 169 255 / 0.28) 0%, transparent 70%),
-    radial-gradient(70% 90% at 95% 15%, rgb(242 169 208 / 0.22) 0%, transparent 70%);
-  border-color: rgb(255 255 255 / 0.6);
+    radial-gradient(90% 110% at 0% 0%, rgb(245 178 141 / 0.4), transparent 65%),
+    radial-gradient(80% 100% at 100% 10%, rgb(169 155 255 / 0.42), transparent 62%),
+    linear-gradient(180deg, #fbf8fd 0%, #eef1fb 100%);
+  border-color: rgb(255 255 255 / 0.7);
 }
-.card--accent h3 { color: #387dce; }
+.card--accent h3 { color: var(--slide-accent); }
 .card ul { margin-bottom: 0; }
 
-/* Medidor de contexto */
+/* Medidor de contexto: barra de color con extremos redondeados */
 .meter {
   display: flex;
   gap: 6px;
@@ -402,19 +426,20 @@
 }
 .meter span {
   flex: 1;
-  height: 56px;
-  border-radius: 10px;
-  border: 1px solid var(--slide-border);
+  height: 46px;
+  border-radius: 999px;
+  border: 1px solid rgb(255 255 255 / 0.8);
   background: rgb(255 255 255 / 0.5);
+  box-shadow: inset 0 1px 1px rgb(255 255 255 / 0.9);
 }
 .meter span.full {
-  background: linear-gradient(135deg, #6e9fff 0%, #9b8cff 100%);
+  background: linear-gradient(90deg, #6e9fff, #9b8cff);
   border-color: transparent;
 }
 .meter span.over {
   border: none;
   background:
-    repeating-linear-gradient(135deg, rgb(217 92 92 / 0.55) 0 8px, rgb(217 92 92 / 0.25) 8px 16px);
+    repeating-linear-gradient(135deg, rgb(217 92 92 / 0.6) 0 8px, rgb(217 92 92 / 0.25) 8px 16px);
 }
 
 /* Rejilla de las 4 piezas */
@@ -429,25 +454,25 @@
   margin: var(--slide-space-4) auto;
 }
 .piece {
-  border: 1px solid var(--slide-border);
-  background: rgb(255 255 255 / 0.75);
+  border: 1px solid rgb(255 255 255 / 0.8);
+  background: linear-gradient(180deg, rgb(255 255 255 / 0.75), rgb(255 255 255 / 0.4));
   padding: var(--slide-space-3);
   text-align: center;
   font-size: var(--slide-text-md);
-  border-radius: 24px;
-  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.8), 0 18px 40px -32px rgb(29 29 31 / 0.3);
+  border-radius: 26px;
+  box-shadow: inset 0 1px 1px rgb(255 255 255 / 0.9), 0 14px 30px -24px rgb(29 29 31 / 0.35);
 }
 .piece--center {
   grid-area: reglas;
   display: flex;
   align-items: center;
   justify-content: center;
-  background: rgb(255 255 255 / 0.55);
-  -webkit-backdrop-filter: blur(22px) saturate(160%);
-  backdrop-filter: blur(22px) saturate(160%);
-  border: 1px solid rgb(255 255 255 / 0.65);
-  color: #387dce;
-  font-weight: 650;
+  background: linear-gradient(180deg, rgb(255 255 255 / 0.65), rgb(255 255 255 / 0.32));
+  -webkit-backdrop-filter: blur(20px) saturate(170%);
+  backdrop-filter: blur(20px) saturate(170%);
+  border: 1px solid rgb(255 255 255 / 0.85);
+  color: var(--slide-accent);
+  font-weight: 700;
   letter-spacing: 0.12em;
   text-transform: uppercase;
 }
@@ -464,6 +489,7 @@
 .pieces--empty .piece--center {
   border-style: dashed;
   color: var(--slide-accent);
+  background: transparent;
 }
 
 /* Intercambios de piezas */
@@ -481,7 +507,7 @@
   border-bottom: 1px solid var(--slide-border);
   padding: 0.4em 0;
 }
-.swaps .k { color: #387dce; min-width: 9ch; font-weight: 600; }
+.swaps .k { color: var(--slide-accent); min-width: 9ch; font-weight: 600; }
 .swaps .a { color: var(--slide-muted); }
 
 /* Lista numerada */
@@ -494,10 +520,11 @@
   display: flex;
   gap: var(--slide-space-3);
   align-items: baseline;
-  background: rgb(255 255 255 / 0.7);
-  border: 1px solid var(--slide-border);
-  border-radius: 24px;
+  background: rgb(255 255 255 / 0.6);
+  border: 1px solid rgb(255 255 255 / 0.75);
+  border-radius: 26px;
   padding: var(--slide-space-2) var(--slide-space-4);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.9);
 }
 .num-item .num {
   color: var(--slide-accent);
@@ -513,12 +540,12 @@
   margin-top: var(--slide-space-4);
 }
 .timeline-item {
-  border-left: 2px solid var(--slide-border);
+  border-left: 2px solid rgb(255 255 255 / 0.8);
   padding-left: var(--slide-space-3);
 }
 .timeline-item--accent { border-left-color: var(--slide-accent); }
 .timeline-date {
-  color: #387dce;
+  color: var(--slide-accent);
   text-transform: uppercase;
   letter-spacing: 0.12em;
   font-weight: 600;
@@ -531,12 +558,13 @@
   font-size: var(--slide-text-sm);
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  border: 1px solid var(--slide-accent);
-  color: #387dce;
-  padding: 0.15em 0.8em;
+  color: var(--slide-accent);
+  padding: 0.2em 0.9em;
   border-radius: 999px;
   margin: var(--slide-space-2) 0;
-  background: rgb(255 255 255 / 0.5);
+  background: linear-gradient(180deg, rgb(255 255 255 / 0.7), rgb(255 255 255 / 0.35));
+  border: 1px solid rgb(255 255 255 / 0.85);
+  box-shadow: inset 0 1px 1px rgb(255 255 255 / 0.95), 0 8px 20px -14px rgb(29 29 31 / 0.3);
 }
 .checklist {
   list-style: none;
@@ -549,7 +577,7 @@
 }
 .checklist li.done::before { content: "[x] "; }
 
-/* Bloque de código tipo Apple Note */
+/* Código */
 [data-theme="apple"] pre {
   border-radius: 20px;
   border: 1px solid var(--slide-border);
