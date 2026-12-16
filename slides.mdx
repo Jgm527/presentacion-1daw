@@ -185,26 +185,28 @@ class: g-warm
 
 ---
  
-<div class="eyebrow">Concepto · 06</div>
+<div class="eyebrow">Contexto</div>
 
 # El contexto es una mesa pequeña
- 
+
+## Todo lo que le das ocupa espacio
+
 <div class="meter">
   <span class="full"></span><span class="full"></span><span class="full"></span><span class="full"></span><span class="full"></span><span class="over"></span>
 </div>
- 
-- todo lo que pegas **ocupa sitio**
-- si se llena, **algo se cae**
+
+Cuando no cabe todo, **algo se cae**.
  
 <!-- Los tokens son lo que cabe en la mesa. Ancla: "la mesa no crece; lo que haces es quitarle cosas de encima". -->
  
+
 ---
 layout: statement
 ---
  
-# El contexto se agota.
- 
-Lo importante se escribe fuera.
+# El contexto tiene un límite.
+
+**La memoria puede ir más allá.**
  
 <!-- Transición: del límite del contexto al sitio donde se guarda lo que no cabe. NO decir aún "el disco no": se guarda para el final. -->
  
@@ -221,25 +223,39 @@ class: g-fresh
 layout: center
 ---
  
-# Cuatro piezas y unas reglas
+# Cuatro piezas y un agente
  
 <div class="pieces">
-  <div class="piece p-agente">agente</div>
-  <div class="piece piece--center">reglas</div>
+  <div class="piece p-reglas">reglas</div>
+  <div class="piece piece--center p-agente">agente</div>
   <div class="piece p-carpeta">carpeta</div>
   <div class="piece p-visor">visor</div>
   <div class="piece p-canal">canal</div>
 </div>
  
-<!-- El agente ya lo conocéis. Faltan tres piezas, y luego lo importante: lo del centro. -->
+<!-- El agente es el centro; las cuatro piezas son lo que lo rodea. -->
  
 ---
  
 <div class="eyebrow">Pieza 01</div>
  
 # Carpeta
+
+<div class="feature-icon" aria-hidden="true">
+  <svg class="icon" viewBox="0 0 24 24">
+    <path d="M3.5 6.5A2.5 2.5 0 0 1 6 4h2.8c.8 0 1.6.4 2.1 1l.8 1H18a2.5 2.5 0 0 1 2.5 2.5v7A2.5 2.5 0 0 1 18 18H6a2.5 2.5 0 0 1-2.5-2.5z"/>
+  </svg>
+</div>
  
 Donde vive todo.
+ 
+<div class="tree">vault/
+├── <span class="accent">AGENTS.md</span>
+├── <span class="accent">schema.md</span>
+├── fuentes/
+├── notas/
+├── reglas/
+└── diario/</div>
  
 <!-- En el taller: fuentes/, notas/, reglas/, diario/. Archivos enlazados por los que navega la IA. -->
  
@@ -251,6 +267,14 @@ Donde vive todo.
  
 Cómo habláis tú y la IA.
  
+<div class="chips chips--lg">
+  <span class="chip chip--icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11.5a8 8 0 0 1-11.7 7.1L4 20l1.3-4.2A8 8 0 1 1 20 11.5z"/><path d="M8.5 11.5h.01M12 11.5h.01M15.5 11.5h.01"/></svg>Chat</span>
+  <span class="chip chip--icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="9" width="18" height="8" rx="4"/><path d="M8 11.5v3M6.5 13h3"/><path d="M15.5 12h.01M17.5 14h.01"/></svg>Discord</span>
+  <span class="chip chip--icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m21 3-7 18-3.5-7.5L3 10z"/><path d="M21 3 10.5 13.5"/></svg>Telegram</span>
+  <span class="chip chip--icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.9.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg>WhatsApp</span>
+  <span class="chip chip--icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4.5" width="18" height="15" rx="3"/><path d="m7 9.5 3 2.5-3 2.5M12.5 15H17"/></svg>Terminal</span>
+</div>
+ 
 <!-- En este taller: la terminal. En casa: Discord, por ejemplo. Sin canal no puedes mandarle nada ni recibir respuestas. -->
  
 ---
@@ -261,17 +285,57 @@ Cómo habláis tú y la IA.
  
 Obsidian es solo una ventana.
  
-- los archivos son la verdad
-- VS Code o el Bloc de notas valen igual
+<div class="chips chips--lg">
+  <span class="chip chip--icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 3.5h7.6L18.5 8v12.5h-12z"/><path d="M14 3.5V8h4.5"/><path d="M9 12h6M9 15.5h6"/></svg>Notepad</span>
+  <span class="chip chip--icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 8-4 4 4 4M15 8l4 4-4 4"/><path d="m13.5 5.5-3 13"/></svg>VS Code</span>
+  <span class="chip chip--icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8 5.2 8l2 11.2h9.6l2-11.2z"/><path d="M12 2.8 9.2 9.5l2.8 9.7 2.8-9.7z"/><path d="m5.2 8 6.8 1.5L18.8 8"/></svg>Obsidian</span>
+</div>
+ 
+Los archivos son la verdad.
  
 ---
  
-<div class="eyebrow">El centro</div>
+<div class="eyebrow">Pieza 04</div>
  
 # Las reglas convierten una carpeta en memoria
- 
-- `AGENTS.md` → cómo se comporta
-- `schema.md` → cómo se escriben las notas
+
+<div class="code-pair">
+  <div class="code-card">
+    <div class="chip-label">AGENTS.md · reglas</div>
+
+```md
+# Reglas del vault
+
+- Habla en español, corto y claro.
+- Antes de crear una nota, busca si ya existe.
+- Una nota = una idea.
+- Título en minúsculas, sin tildes.
+- Enlaza siempre con [[otra nota]].
+- No borres nada sin preguntar.
+```
+
+  </div>
+  <div class="code-card">
+    <div class="chip-label">schema.md · estructura</div>
+
+```md
+# Cada nota
+
+---
+titulo: una idea
+tipo: concepto
+fuente: [[de dónde sale]]
+---
+
+# Título
+
+Resumen en 2 líneas.
+
+## Detalles
+```
+
+  </div>
+</div>
  
 <!-- Sin reglas, la carpeta es un cajón del desastre. Repetir la frase del título. -->
  
@@ -280,7 +344,7 @@ Obsidian es solo una ventana.
 # Cada pieza se puede cambiar
  
 <div class="swaps">
-  <div><span class="k">AGENTE</span><span class="a">→</span><span>otro agente</span></div>
+  <div><span class="k">REGLAS</span><span class="a">→</span><span>otro AGENTS.md, otro schema</span></div>
   <div><span class="k">VISOR</span><span class="a">→</span><span>VS Code, Notepad</span></div>
   <div><span class="k">CANAL</span><span class="a">→</span><span>Discord, terminal</span></div>
   <div><span class="k">CARPETA</span><span class="a">→</span><span>otro vault, otra memoria</span></div>
@@ -290,28 +354,12 @@ Obsidian es solo una ventana.
  
 ---
  
-# Dibuja tu bóveda
- 
-rellena las cajas con tu versión · 2 minutos
- 
-<div class="pieces pieces--empty">
-  <div class="piece p-agente">?</div>
-  <div class="piece piece--center">¿reglas?</div>
-  <div class="piece p-carpeta">?</div>
-  <div class="piece p-visor">?</div>
-  <div class="piece p-canal">?</div>
-</div>
- 
-<!-- Esa hoja es el borrador de su AGENTS.md. -->
- 
----
- 
 # ¿Para qué sirve?
  
-<div class="numbered">
-  <div class="num-item"><span class="num">01</span><div>no explicar lo mismo dos veces</div></div>
-  <div class="num-item"><span class="num">02</span><div>recuperar decisiones, y su porqué</div></div>
-  <div class="num-item"><span class="num">03</span><div>tu trabajo, documentado</div></div>
+<div class="benefits">
+  <div class="benefit"><span class="num">01</span><p>no explicar lo mismo dos veces</p></div>
+  <div class="benefit"><span class="num">02</span><p>recuperar decisiones, y su porqué</p></div>
+  <div class="benefit"><span class="num">03</span><p>tu trabajo, documentado</p></div>
 </div>
  
 ---
