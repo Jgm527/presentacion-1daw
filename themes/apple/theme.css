@@ -514,23 +514,6 @@
 .p-visor { grid-area: visor; }
 .p-canal { grid-area: canal; }
 
-/* Intercambios de piezas */
-.swaps {
-  display: grid;
-  gap: var(--slide-space-2);
-  margin-top: var(--slide-space-3);
-  font-size: var(--slide-text-md);
-}
-.swaps div {
-  display: flex;
-  align-items: baseline;
-  gap: var(--slide-space-2);
-  border-bottom: 1px solid var(--slide-border);
-  padding: 0.4em 0;
-}
-.swaps .k { color: var(--slide-accent); min-width: 9ch; font-weight: 600; }
-.swaps .a { color: var(--slide-muted); }
-
 /* Tres motivos: rejilla a sangre */
 .benefits {
   display: grid;
@@ -561,6 +544,9 @@
 .benefit:nth-child(3) {
   background-image: radial-gradient(120% 100% at 50% 100%, rgb(157 217 197 / 0.28), transparent 65%);
 }
+.benefit:nth-child(4) {
+  background-image: radial-gradient(120% 100% at 100% 100%, rgb(242 182 122 / 0.24), transparent 65%);
+}
 .benefit .num {
   position: absolute;
   top: 18px;
@@ -579,24 +565,84 @@
   line-height: 1.25;
 }
 
-/* Línea temporal */
-.timeline {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: var(--slide-space-4);
-  margin-top: var(--slide-space-4);
+/* Cada pieza se puede cambiar: cuatro tarjetas */
+.benefits--quad {
+  grid-template-columns: repeat(2, 1fr);
+  grid-template-rows: repeat(2, 1fr);
+  min-height: 600px;
 }
-.timeline-item {
-  border-left: 2px solid rgb(255 255 255 / 0.8);
-  padding-left: var(--slide-space-3);
+.benefit--swap {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--slide-space-3);
+  padding: var(--slide-space-4);
 }
-.timeline-item--accent { border-left-color: var(--slide-accent); }
-.timeline-date {
-  color: var(--slide-accent);
+.swap-head {
+  display: flex;
+  align-items: center;
+  gap: 0.55em;
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
-  letter-spacing: 0.12em;
+  color: var(--slide-accent);
+}
+.swap-head .icon { width: 1.35em; height: 1.35em; }
+.benefit--swap .chips { gap: 8px; }
+
+/* Práctica 05: una sola tarjeta con la idea */
+.benefits--single {
+  grid-template-columns: 1fr;
+  min-height: 600px;
+}
+.benefit--quote {
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+.benefit--quote .quote-mark {
+  position: absolute;
+  top: 0;
+  left: 36px;
+  font-size: 180px;
+  line-height: 1;
+  color: rgb(56 125 206 / 0.14);
+}
+.benefit--quote p {
+  margin: 0;
+  max-width: 22ch;
+  font-size: var(--slide-text-xl);
   font-weight: 600;
-  font-size: var(--slide-text-sm);
+  line-height: 1.25;
+}
+
+/* Hazlo tuyo: cuatro opciones */
+.benefit--option {
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--slide-space-3);
+}
+.option-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 64px;
+  height: 64px;
+  border-radius: 20px;
+  color: var(--slide-accent);
+  background: linear-gradient(180deg, rgb(255 255 255 / 0.7), rgb(255 255 255 / 0.35));
+  border: 1px solid rgb(255 255 255 / 0.85);
+  box-shadow: inset 0 1px 1px rgb(255 255 255 / 0.95);
+}
+.option-icon .icon { width: 32px; height: 32px; }
+.benefit--option p { max-width: 18ch; }
+.closing-line {
+  margin-top: var(--slide-space-3);
+  text-align: center;
+  font-size: var(--slide-text-lg);
+  font-weight: 600;
 }
 
 /* Badge y checklist */
@@ -623,6 +669,74 @@
   color: var(--slide-accent);
 }
 .checklist li.done::before { content: "[x] "; }
+
+/* Prácticas: pasos y checks */
+.steps {
+  display: grid;
+  grid-auto-rows: 1fr;
+  gap: var(--slide-space-2);
+  margin-top: var(--slide-space-3);
+  min-height: 560px;
+}
+.step {
+  display: flex;
+  align-items: center;
+  gap: var(--slide-space-3);
+  padding: var(--slide-space-3) var(--slide-space-4);
+  border-radius: 26px;
+  background: rgb(255 255 255 / 0.58);
+  border: 1px solid rgb(255 255 255 / 0.8);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.9),
+    0 14px 30px -26px rgb(29 29 31 / 0.3);
+  font-size: var(--slide-text-md);
+}
+.step-no {
+  flex: none;
+  font-size: var(--slide-text-lg);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--slide-accent);
+}
+.step code { font-size: 0.9em; }
+
+.checks {
+  display: grid;
+  gap: var(--slide-space-2);
+  max-width: 760px;
+  margin: var(--slide-space-3) auto 0;
+  text-align: left;
+}
+.check {
+  display: flex;
+  align-items: center;
+  gap: var(--slide-space-2);
+  padding: var(--slide-space-2) var(--slide-space-4);
+  border-radius: 999px;
+  background: rgb(255 255 255 / 0.6);
+  border: 1px solid rgb(255 255 255 / 0.8);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.9);
+  font-size: var(--slide-text-md);
+}
+.check-mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 1.5em;
+  height: 1.5em;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #7fa9ff, #9b8cff);
+  color: #fff;
+  font-size: 0.85em;
+  font-weight: 700;
+  box-shadow: inset 0 1px 1px rgb(255 255 255 / 0.5);
+}
+.practice-note {
+  margin-top: var(--slide-space-3);
+  color: var(--slide-muted);
+  font-size: var(--slide-text-sm);
+}
 
 /* Figuras: capturas y diagramas importados */
 .figure {
@@ -716,40 +830,87 @@
 }
 .feature-icon .icon { width: 44px; height: 44px; stroke-width: 1.4; }
 
-/* Árbol de carpetas */
+/* Carpeta: icono + árbol */
+.folder-layout {
+  display: grid;
+  grid-template-columns: 0.9fr 1.3fr;
+  gap: var(--slide-space-3);
+  margin-top: var(--slide-space-4);
+}
+.folder-side {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--slide-space-3);
+}
+.folder-side .feature-icon {
+  width: 104px;
+  height: 104px;
+  margin: 0;
+}
+.folder-side .feature-icon .icon { width: 52px; height: 52px; }
+.folder-caption {
+  margin: 0;
+  font-size: var(--slide-text-lg);
+  font-weight: 600;
+  line-height: 1.2;
+}
+.folder-card {
+  align-items: center;
+  justify-content: flex-start;
+  padding: var(--slide-space-4) var(--slide-space-6);
+}
 .tree {
-  margin-top: var(--slide-space-3);
-  padding: var(--slide-space-3) var(--slide-space-4);
-  border-radius: 26px;
   font-family: var(--slide-font-mono);
-  font-size: 21px;
-  line-height: 1.6;
+  font-size: 28px;
+  line-height: 1.8;
   white-space: pre;
-  background: rgb(255 255 255 / 0.55);
-  border: 1px solid rgb(255 255 255 / 0.75);
-  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.9);
 }
 .tree .accent { color: var(--slide-accent); font-weight: 600; }
 
-/* Dos archivos de reglas en paralelo */
-.code-pair {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
+/* Dos archivos de reglas: mismas tarjetas que «¿Para qué sirve?» */
+.benefits--pair {
+  grid-template-columns: repeat(2, 1fr);
+  min-height: 600px;
+}
+.benefit--file {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
   gap: var(--slide-space-3);
-  margin-top: var(--slide-space-3);
+  padding: var(--slide-space-4);
 }
-.code-card {
-  padding: var(--slide-space-3);
-  border-radius: 30px;
-  background: rgb(255 255 255 / 0.6);
-  border: 1px solid rgb(255 255 255 / 0.8);
-  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.9);
-}
-.code-card .chip-label { margin-bottom: var(--slide-space-2); }
-.code-card pre {
-  margin: 0;
+.file-head {
+  display: flex;
+  align-items: center;
+  gap: 0.6em;
+  padding-bottom: var(--slide-space-2);
+  border-bottom: 1px solid var(--slide-border);
+  font-family: var(--slide-font-mono);
   font-size: 20px;
-  line-height: 1.55;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--slide-accent);
+}
+.file-head::before {
+  content: "";
+  width: 10px;
+  height: 10px;
+  border-radius: 999px;
+  background: currentColor;
+  opacity: 0.5;
+}
+.benefit--file .file-body {
+  flex: 1;
+  margin: 0;
+  padding: 0;
+  border: none;
+  border-radius: 0;
+  background: none;
+  font-family: var(--slide-font-mono);
+  font-size: 19px;
+  line-height: 1.6;
+  color: var(--slide-fg);
 }
 
 /* Código */
