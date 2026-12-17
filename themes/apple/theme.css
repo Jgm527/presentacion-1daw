@@ -747,6 +747,7 @@
 .figure--sm img { max-height: 480px; }
 .figure--tall img { max-height: 560px; }
 .figure--wide img { max-height: 460px; }
+.figure--xs img { max-height: 280px; }
 
 /* Grupos de píldoras (herramientas / permisos) */
 .chip-group {
